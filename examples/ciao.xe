@@ -1,0 +1,6 @@
+// El primo programa: "xè" el xè el segno de "="
+intiero prinsipal() {
+    intiero ani xè 1600;
+    scrivi("Ciao mondo! Venesia la ga pì de %d ani.\n", ani);
+    torna 0;
+}

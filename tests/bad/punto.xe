@@ -1,0 +1,5 @@
+// 4: me spetavo ';'
+intiero prinsipal() {
+    intiero x xè 1
+    torna x;
+}

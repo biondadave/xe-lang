@@ -1,0 +1,16 @@
+// El crivel de Eratostene
+foresto intiero putchar(intiero c);
+
+lògico no_primo[100];
+
+intiero prinsipal() {
+    par (intiero i xè 2; i * i < 100; i++) {
+        se (no_primo[i]) vanti;
+        par (intiero j xè i * i; j < 100; j += i)
+            no_primo[j] xè vero;
+    }
+    par (intiero i xè 2; i < 100; i++)
+        se (!no_primo[i]) scrivi("%d ", i);
+    putchar('\n');
+    torna 0;
+}

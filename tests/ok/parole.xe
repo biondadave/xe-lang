@@ -1,0 +1,13 @@
+// Accents are optional, "=" is "xè", names may use any letter
+caràtere prima(caràtere *s) { torna *s; }
+/* un comento
+   su do righe */
+intiero prinsipal() {
+    lògico a = vero; logico b xe falso;
+    intiero età xè 30, città_2 = 5;
+    se (b) scrivi("no"); seno se (a) scrivi("si %d %c\n", età + città_2, prima("Àbc") == 'A' ? 'A' : '?');
+    fa a xè falso; finche (a);
+    intiero n = 3; finchè (n) n--;
+    scrivi("%d\t\"%s\"\\ \x41\n", n, "perché");
+    torna n;
+}

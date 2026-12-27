@@ -1,0 +1,2 @@
+// 2: el vodo no'l ga grandesa
+vodo f(vodo *p) { *p; }

@@ -1,0 +1,3 @@
+// 3: no la ga el canpo 'z'
+strutura P { intiero x; };
+intiero f(strutura P p) { torna p.z; }

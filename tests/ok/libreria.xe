@@ -1,0 +1,16 @@
+// The C library, foreign functions and reading input
+foresto intiero abs(intiero n);
+foresto intiero toupper(intiero c);
+foresto intiero snprintf(caratere *buf, longo n, caratere *formato, ...);
+foresto dopio pow(dopio a, dopio b);
+
+intiero prinsipal(intiero n, caratere **argomenti) {
+    intiero a; dopio d; caratere parola[20];
+    intiero leti xè lexi("%d %lf %19s", &a, &d, parola);
+    scrivi("%d: %d %g %s\n", leti, a, d, parola);
+    scrivi("%d %c %g %g\n", abs(-4), toupper('v'), pow(2, 10), raixa(2.25));
+    caratere buf[32];
+    snprintf(buf, grandesa buf, "%c-%d", parola[0], n);
+    scrivi("%s %d\n", buf, argomenti[n] == gnente);
+    va_fora(0);
+}

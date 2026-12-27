@@ -1,0 +1,35 @@
+// Na lista ligada: struture, pontadori e memoria
+strutura Nodo {
+    intiero valor;
+    strutura Nodo *drio;
+};
+
+strutura Nodo *zonta(strutura Nodo *testa, intiero valor) {
+    strutura Nodo *novo xè ciapa(grandesa(strutura Nodo));
+    novo->valor xè valor;
+    novo->drio xè testa;
+    torna novo;
+}
+
+intiero soma(strutura Nodo *n) {
+    torna n == gnente ? 0 : n->valor + soma(n->drio);
+}
+
+vodo mola_tuto(strutura Nodo *n) {
+    finché (n) {
+        strutura Nodo *drio xè n->drio;
+        mola(n);
+        n xè drio;
+    }
+}
+
+intiero prinsipal() {
+    strutura Nodo *lista xè gnente;
+    par (intiero i xè 1; i <= 10; i++)
+        lista xè zonta(lista, i * i);
+    par (strutura Nodo *n xè lista; n; n xè n->drio)
+        scrivi("%d%s", n->valor, n->drio ? " -> " : "\n");
+    scrivi("soma: %d\n", soma(lista));
+    mola_tuto(lista);
+    torna 0;
+}

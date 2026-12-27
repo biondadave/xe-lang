@@ -1,0 +1,111 @@
+// Un cubo che'l gira su se steso e che'l sbate contro i bordi del terminal.
+//
+//   xec --run cubo.xe         20 secondi
+//   xec --run cubo.xe 100     100 quadri
+//   xec --run cubo.xe 0       sensa fermarse mai (Ctrl+C par ndar fora)
+
+foresto dopio sin(dopio a);
+foresto dopio cos(dopio a);
+foresto intiero atoi(caràtere *testo);
+foresto intiero usleep(intiero microsecondi);
+foresto intiero fflush(vodo *file);
+
+strutura Ponto { dopio x, y, z; };
+
+// El schermo: 23 righe de 78 caràteri. Le do misure le ga da ndar d'acordo.
+intiero righe xè 23, colone xè 78;
+caràtere segni[23][78];
+intiero colori[23][78];
+dopio visin[23][78]; // quanto visin che xè el ponto za disegnà
+
+caràtere *luse xè ".:-=+*#%";
+
+strutura Ponto gira(strutura Ponto p, dopio a, dopio b) {
+    // prima intorno a l'ase x, dopo intorno a l'ase y
+    strutura Ponto q xè {p.x, p.y * cos(a) - p.z * sin(a), p.y * sin(a) + p.z * cos(a)};
+    strutura Ponto r xè {q.x * cos(b) + q.z * sin(b), q.y, q.z * cos(b) - q.x * sin(b)};
+    torna r;
+}
+
+// Un ponto de la facia 0..5: u e v i va da -1 a 1.
+strutura Ponto su_la_facia(intiero facia, dopio u, dopio v) {
+    dopio w xè facia % 2 ? 1 : -1;
+    strutura Ponto p;
+    sielgi (facia / 2) {
+    caxo 0: p.x xè w; p.y xè u; p.z xè v; ronpi;
+    caxo 1: p.x xè u; p.y xè w; p.z xè v; ronpi;
+    altro:  p.x xè u; p.y xè v; p.z xè w;
+    }
+    torna p;
+}
+
+vodo neta() {
+    par (intiero r xè 0; r < righe; r++)
+        par (intiero c xè 0; c < colone; c++) {
+            segni[r][c] xè ' ';
+            visin[r][c] xè 0;
+        }
+}
+
+vodo disegna(dopio cx, dopio cy, dopio a, dopio b) {
+    par (intiero facia xè 0; facia < 6; facia++) {
+        // la luse la vien da sora, da sanca e da davanti
+        strutura Ponto n xè gira(su_la_facia(facia, 0, 0), a, b);
+        dopio ciaro xè (-0.4 * n.x - 0.6 * n.y - 0.7 * n.z + 1) / 2;
+        intiero ton xè ciaro * 8;
+        ton xè ton < 0 ? 0 : ton > 7 ? 7 : ton;
+
+        par (intiero i xè -40; i <= 40; i++)
+            par (intiero j xè -40; j <= 40; j++) {
+                strutura Ponto p xè gira(su_la_facia(facia, i / 40.0, j / 40.0), a, b);
+                dopio s xè 1 / (p.z + 5); // pì lontan, pì picolo
+                lògico spìgolo xè i < -37 || i > 37 || j < -37 || j > 37;
+                intiero c xè cx + 32 * p.x * s + 0.5;
+                intiero r xè cy + 16 * p.y * s + 0.5;
+                se (spìgolo) s += 0.006; // a pari distansa vinse el spìgolo
+                se (r < 0 || r >= righe || c < 0 || c >= colone || s <= visin[r][c])
+                    vanti;
+                visin[r][c] xè s;
+                segni[r][c] xè spìgolo ? '@' : luse[ton];
+                colori[r][c] xè spìgolo ? 37 : 31 + facia;
+            }
+    }
+}
+
+vodo mostra() {
+    scrivi("\x1b[H"); // torna in alto a sanca
+    par (intiero r xè 0; r < righe; r++) {
+        intiero color xè 0;
+        par (intiero c xè 0; c < colone; c++) {
+            se (segni[r][c] != ' ' && colori[r][c] != color) {
+                color xè colori[r][c];
+                scrivi("\x1b[%dm", color);
+            }
+            scrivi("%c", segni[r][c]);
+        }
+        scrivi("\x1b[0m\n");
+    }
+    fflush(gnente);
+}
+
+intiero prinsipal(intiero n, caràtere **argomenti) {
+    intiero quadri xè n > 1 ? atoi(argomenti[1]) : 600;
+    dopio x xè 20, y xè 9, vx xè 0.6, vy xè 0.22;
+    dopio a xè 0.5, b xè 0.6;
+
+    scrivi("\x1b[2J");
+    par (intiero i xè 0; quadri == 0 || i < quadri; i++) {
+        neta();
+        disegna(x, y, a, b);
+        mostra();
+
+        x += vx;
+        y += vy;
+        se (x < 14 || x > colone - 15) vx xè -vx;
+        se (y < 7 || y > righe - 8) vy xè -vy;
+        a += 0.04;
+        b += 0.06;
+        usleep(27000);
+    }
+    torna 0;
+}

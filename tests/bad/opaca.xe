@@ -1,0 +1,3 @@
+// 3: no la xè gnancora definìa
+strutura P;
+vodo f(strutura P *p) { *p; }

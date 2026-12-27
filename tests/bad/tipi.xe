@@ -1,0 +1,2 @@
+// 2: no se pol canbiar 'caràtere*' in 'intiero'
+intiero prinsipal() { intiero x xè "ciao"; }

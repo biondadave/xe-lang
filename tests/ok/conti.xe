@@ -1,0 +1,38 @@
+// Numbers: precedence, conversions, wrapping, shifts, compound assignment
+intiero prinsipal() {
+    intiero a xè 7, b xè -3;
+    longo g xè 5000000000;
+    dopio d xè 2.5;
+    caratere c xè 'A';
+    scrivi("%d %d %d %d %d\n", a + b * 2, (a + b) * 2, a / b, a % b, -a / 2);
+    scrivi("%d %d %d %d %d\n", a & 3, a | 8, a ^ 2, ~a, a << 3 >> 1);
+    scrivi("%d %d %d\n", b >> 1, 1 + 2 < 4, 6 & 3 == 3);
+    scrivi("%ld %ld %ld\n", g * 2, g + a, (longo)a << 33);
+    scrivi("%g %g %g %d\n", d * a, a / 2 + d, 7 / 2.0, (intiero)-2.9);
+    scrivi("%d %c %d\n", c + 1, c + 1, (caratere)300);
+    a += 5; scrivi("%d ", a);
+    a -= 2; scrivi("%d ", a);
+    a *= 3; scrivi("%d ", a);
+    a /= 4; scrivi("%d ", a);
+    a %= 4; scrivi("%d ", a);
+    a |= 12; scrivi("%d ", a);
+    a &= 10; scrivi("%d ", a);
+    a ^= 3; scrivi("%d ", a);
+    a <<= 4; scrivi("%d ", a);
+    a >>= 2; scrivi("%d\n", a);
+    a xè 2; a *= 1.5; c += 2;
+    scrivi("%d %c\n", a, c);
+    intiero i xè 5;
+    scrivi("%d ", i++); scrivi("%d ", i); scrivi("%d ", ++i);
+    scrivi("%d ", i--); scrivi("%d\n", --i);
+    intiero m xè 2147483647;
+    m xè m + 1;
+    scrivi("%d %d\n", m, 0xFF);
+    a xè b xè 9;
+    scrivi("%d %d %.3f %.1f\n", a, b, 1.5e-2, .5);
+    scrivi("%d %d %d\n", !5, !0, !!7);
+    scrivi("%d %d %d\n", a > 3 ? 1 : 2, a < 3 ? 1 : a == 9 ? 5 : 6, - -a);
+    scrivi("%g\n", vero ? 1 : 2.5);
+    scrivi("%d%d%d%d%d%d\n", 1.5 < 2, 1.5 > 2, 2.0 == 2, 2.0 != 2, 'a' <= 'b', 1 >= 2);
+    torna 0;
+}

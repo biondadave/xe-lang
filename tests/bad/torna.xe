@@ -1,0 +1,2 @@
+// 2: la pol finir sensa tornar
+intiero f(intiero a) { se (a) torna 1; }

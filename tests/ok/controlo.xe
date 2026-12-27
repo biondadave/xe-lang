@@ -1,0 +1,55 @@
+// Control flow, scopes, short circuit, recursion before definition
+intiero conta;
+lògico toca(lògico r) { conta++; torna r; }
+
+caratere *nome(intiero n) {
+    sielgi (n) {
+    caxo 0: torna "zero";
+    caxo 1:
+    caxo 2: torna "poco";
+    caxo -1: torna "soto";
+    caxo 2 + 1: ronpi;
+    altro: torna "tanto";
+    }
+    torna "tre";
+}
+
+intiero sempre() {
+    finché (vero) {
+        se (++conta > 20) torna conta;
+    }
+}
+
+lògico dispari(intiero n);
+lògico pari(intiero n) { torna n == 0 ? vero : dispari(n - 1); }
+lògico dispari(intiero n) { se (n == 0) torna falso; senò torna pari(n - 1); }
+
+intiero prinsipal() {
+    par (intiero i xè -1; i < 5; i++) scrivi("%s ", nome(i));
+    scrivi("\n");
+
+    falso && toca(vero); scrivi("%d", conta);
+    vero || toca(vero);  scrivi("%d", conta);
+    vero && toca(falso); scrivi("%d", conta);
+    se (toca(falso) || toca(vero) && !toca(falso)) scrivi("%d\n", conta);
+
+    intiero x xè 1;
+    { intiero x xè 2; { intiero x xè 3; scrivi("%d", x); } scrivi("%d", x); }
+    scrivi("%d\n", x);
+
+    par (;;) { se (x > 5) ronpi; x++; }
+    fa { x += 10; se (x == 26) vanti; } finché (x < 40);
+    scrivi("%d\n", x);
+
+    par (intiero i xè 0; i < 10; i++) {
+        sielgi (i) { caxo 3: vanti; caxo 6: ronpi; altro: scrivi("%d", i); }
+        se (i == 7) ronpi;
+    }
+    scrivi("\n");
+
+    sielgi (2) { caxo 1: scrivi("a"); caxo 2: scrivi("b"); caxo 3: scrivi("c"); }
+    scrivi("\n%d %d %d\n", pari(10), pari(7), sempre());
+    se (x) ; senò scrivi("mai");
+    torna 0;
+    scrivi("mai");
+}

@@ -1,0 +1,3 @@
+// 3: la ghe xè za, ma fata difarente
+intiero f();
+dopio f() { torna 1; }

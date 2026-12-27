@@ -1,0 +1,39 @@
+// El zogo de la vita de Conway, co un aliante su un canpo che'l fa el giro
+intiero canpo[8][8] xè {{0, 1, 0}, {0, 0, 1}, {1, 1, 1}};
+
+intiero visini(intiero r, intiero c) {
+    intiero n;
+    par (intiero i xè -1; i <= 1; i++)
+        par (intiero j xè -1; j <= 1; j++)
+            se (i != 0 || j != 0)
+                n += canpo[(r + i + 8) % 8][(c + j + 8) % 8];
+    torna n;
+}
+
+vodo paso() {
+    intiero novo[8][8];
+    par (intiero r xè 0; r < 8; r++)
+        par (intiero c xè 0; c < 8; c++) {
+            intiero n xè visini(r, c);
+            novo[r][c] xè n == 3 || (n == 2 && canpo[r][c]);
+        }
+    par (intiero r xè 0; r < 8; r++)
+        par (intiero c xè 0; c < 8; c++)
+            canpo[r][c] xè novo[r][c];
+}
+
+vodo mostra() {
+    par (intiero r xè 0; r < 8; r++) {
+        par (intiero c xè 0; c < 8; c++)
+            scrivi("%s", canpo[r][c] ? "#" : ".");
+        scrivi("\n");
+    }
+}
+
+intiero prinsipal() {
+    mostra();
+    par (intiero i xè 0; i < 12; i++) paso();
+    scrivi("\n");
+    mostra();
+    torna 0;
+}

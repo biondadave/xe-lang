@@ -1,0 +1,2 @@
+// 2: sto caxo el ghe xè za
+vodo f(intiero n) { sielgi (n) { caxo 2: caxo 1 + 1: ; } }

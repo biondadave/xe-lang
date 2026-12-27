@@ -1,0 +1,59 @@
+// Pointers, arrays, structures by value, initialisers, sizes
+strutura P { intiero x, y; };
+strutura Grando { caratere c; strutura P p[3]; dopio d; lògico l; caratere *t; };
+
+strutura P origine xè {3, 4};
+strutura P tanti[] xè {{1, 2}, {3}, {5, 6}};
+caratere saludo[] xè "bondì";
+caratere *zorni[] xè {"luni", "marti", "mèrcore"};
+intiero *pontador xè &origine.y;
+longo misura xè grandesa(strutura Grando) * 2;
+lògico bandiera xè 3;
+
+strutura P volta(strutura P p) { intiero t xè p.x; p.x xè p.y; p.y xè t; torna p; }
+strutura Grando fato(intiero n) {
+    strutura Grando g xè {'g', {{n, n + 1}, {n + 2}}, 1.5, vero, "testo"};
+    torna g;
+}
+vodo scanbia(intiero *a, intiero *b) { intiero t xè *a; *a xè *b; *b xè t; }
+intiero soma(intiero v[], intiero n) { intiero s; finché (n--) s += *v++; torna s; }
+intiero diagonal(intiero m[][3]) { torna m[0][0] + m[1][1] + m[2][2]; }
+
+intiero prinsipal() {
+    intiero v[5] xè {1, 2, 3};
+    intiero *p xè v + 1;
+    scanbia(&v[0], &v[2]);
+    scrivi("%d %d %d %d %d\n", v[0], v[1], v[2], v[3], v[4]);
+    scrivi("%d %d %d %ld %d\n", *p, p[1], *(p - 1), &v[4] - p, p < v + 4);
+    scrivi("%d %d\n", soma(v, 5), 1[v]);
+
+    intiero m[3][3] xè {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    scrivi("%d %d %ld\n", diagonal(m), m[2][1], grandesa m);
+
+    strutura P a xè {10, 20}, b xè volta(a);
+    a xè volta(a);
+    a xè volta(volta(volta(a)));
+    scrivi("%d %d %d %d %d\n", a.x, a.y, b.x, b.y, volta(b).x);
+    strutura P *q xè &b;
+    q->x += 5; (*q).y--; ++q->y;
+    scrivi("%d %d %d\n", b.x, b.y, (vero ? a : b).y);
+
+    strutura Grando g xè fato(7), h;
+    h xè g;
+    h.p[1].x xè 100;
+    scrivi("%c %d %d %d %d %g %d %s\n", g.c, g.p[0].y, g.p[1].x, h.p[1].x, g.p[2].y, g.d, g.l, h.t);
+
+    scrivi("%s %ld %ld %s\n", saludo, grandesa(saludo), longhesa(saludo), zorni[1]);
+    scrivi("%d %d %d %ld %d\n", tanti[1].x, tanti[1].y, *pontador, misura, bandiera);
+    scrivi("%ld %ld %ld %ld\n", grandesa(strutura P), grandesa(intiero[4]), grandesa zorni[0], grandesa(caratere));
+    scrivi("%c%c %s\n", "abc"[1], *"xyz", "uno " "do");
+
+    caratere *buf xè ciapa(4);
+    buf[0] xè 'o'; buf[1] xè 'k'; buf[2] xè '\0';
+    intiero **pp; intiero *r xè &v[1]; pp xè &r; **pp xè 77;
+    scrivi("%s %d %d\n", buf, v[1], gnente == (vodo*)0);
+    mola(buf);
+    caratere giusto[3] xè "abc", longo_testo[6] xè "ab";
+    scrivi("%c%c %d\n", giusto[2], longo_testo[1], longo_testo[5]);
+    torna 0;
+}

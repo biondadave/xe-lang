@@ -1,0 +1,3 @@
+// 3: la vol 1 argomenti, no 2
+intiero f(intiero a) { torna a; }
+intiero prinsipal() { torna f(1, 2); }

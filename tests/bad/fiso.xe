@@ -1,0 +1,3 @@
+// 3: ghe vol un valor fiso
+intiero f() { torna 1; }
+intiero x xè f();
