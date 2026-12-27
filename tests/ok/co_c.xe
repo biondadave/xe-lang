@@ -1,0 +1,26 @@
+// Structures by value to and from C, callbacks and shared variables
+ciama strutura { caràtere c; galegiante f; } Little;
+ciama strutura { dopio x; longo n; } Mixed;
+ciama strutura { intiero v[6]; } Big;
+ciama strutura { intiero a : 5; positivo b : 11; lògico c : 1; } Bits;
+foresto intiero shared;
+foresto Mixed c_mix(Little l, Mixed m, Big b, curto s, Bits bits);
+foresto intiero c_calls_xe(intiero (*f)(Little, Big));
+
+Big xe_big(Mixed m, Little l, caràtere positivo u) {
+    Big b xè {.v xè {m.x * 2, m.n, l.c, l.f * 4, u, 6}};
+    torna b;
+}
+intiero soma(Little l, Big b) {
+    intiero s xè l.c + l.f;
+    par (intiero i xè 0; i < 6; i++) { scrivi("%d ", b.v[i]); s += b.v[i]; }
+    torna s;
+}
+intiero prinsipal() {
+    Big b xè {{1, 2, 3, 4, 5, 6}};
+    Mixed r xè c_mix((Little){10, 0.25f}, (Mixed){1.5, 100}, b, -7, (Bits){-3, 1000, vero});
+    scrivi("%g %ld %d\n", r.x, r.n, b.v[0]);
+    shared += 10;
+    scrivi("%d\n", c_calls_xe(soma));
+    torna 0;
+}

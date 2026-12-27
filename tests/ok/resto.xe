@@ -1,0 +1,49 @@
+// curto, fiso, statico, salta, comma, variables of other files
+foresto intiero dopo;
+foresto intiero vetor_dopo[];
+statico intiero sconto(intiero n);
+fiso intiero zinque xè 5;
+fiso caràtere *fiso saludi[] xè {"ciao", "bondì"};
+curto positivo cp xè 65535;
+statico curto c_neg xè -2;
+
+curto someta(curto a, curto positivo b) { torna a + b; }
+statico intiero sconto(intiero n) { torna n * 2; }
+intiero conta() { statico intiero n xè 10, *p xè &n; statico intiero v[] xè {1, 2, 3}; v[0]++; torna (*p)++ + v[0] * 100; }
+longo longhesa_mia(fiso caràtere *s) { fiso caràtere *p xè s; finché (*p) p++; torna p - s; }
+
+intiero prinsipal() {
+    curto c xè 32767; c++;
+    scrivi("%d %d %d %ld %d\n", c, cp, cp + 1, grandesa(curto), c_neg >> 1);
+    cp++; c xè 70000;
+    scrivi("%d %d %d\n", cp, c, someta(-5, 65535));
+    scrivi("%d %d %s %ld\n", zinque, sconto(4), saludi[1], longhesa_mia("vècio"));
+    scrivi("%d %d %d\n", conta(), conta(), conta());
+    scrivi("%d %d\n", dopo, vetor_dopo[2]);
+
+    intiero i, j;
+    par (i xè 0, j xè 10; i < j; i++, j--) ;
+    intiero k xè (i++, j++, i * 100 + j);
+    scrivi("%d %d %d\n", i, j, k);
+
+    intiero giri xè 0;
+da_novo:
+    giri++;
+    par (i xè 0; i < 10; i++)
+        par (j xè 0; j < 10; j++)
+            se (i * j == 42) salta trovà;
+trovà:
+    se (giri < 3) salta da_novo;
+    scrivi("%d %d %d\n", giri, i, j);
+    { salta fin; scrivi("mai"); }
+fin:
+    { fiso intiero n xè 3; fiso intiero *p xè &n; intiero w[3] xè {4, 5, 6}; p xè w; scrivi("%d %d\n", *p, p[2]); }
+    intiero v[grandesa(longo) * 2 + (intiero)'\x02'];
+    scrivi("%ld\n", grandesa v);
+    sielgi (3) { caxo grandesa(intiero) - 1: scrivi("si\n"); }
+    strutura S { intiero a; } s xè {1};
+    { strutura S { dopio b[4]; }; scrivi("%ld %ld\n", grandesa(strutura S), grandesa s); }
+    torna 0;
+}
+intiero dopo xè 77;
+intiero vetor_dopo[] xè {1, 2, 3};

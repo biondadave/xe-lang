@@ -1,0 +1,2 @@
+// 2: no se pol canbiarla
+vodo f(intiero *fiso p) { *p xè 1; p++; }

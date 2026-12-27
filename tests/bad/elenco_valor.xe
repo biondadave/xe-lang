@@ -1,0 +1,3 @@
+// 3: a sta roba no se ghe pol dar un valor
+elenco { A };
+vodo f() { A xè 2; }

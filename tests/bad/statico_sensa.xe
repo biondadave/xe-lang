@@ -1,0 +1,2 @@
+// 2: no la ga un corpo
+statico intiero f(); intiero g() { torna f(); }

@@ -1,0 +1,2 @@
+// 2: un canpo de bit el ga da èser intiero
+strutura S { dopio x : 3; };

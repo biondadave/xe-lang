@@ -1,8 +1,6 @@
 // xec: the xè compiler driver.
 #include "CodeGen.h"
-#include <fstream>
 #include <iostream>
-#include <iterator>
 #include <llvm/ExecutionEngine/Orc/LLJIT.h>
 #include <llvm/IR/LegacyPassManager.h>
 #include <llvm/MC/TargetRegistry.h>
@@ -28,6 +26,9 @@ const char *usage = R"(xec - el conpilador de la lengua xè
   -S              solo l'assembly (.s)
   --ir            solo l'IR de LLVM (.ll)
   -O0 -O1 -O2 -O3 quanto otimixar (de solito -O2)
+  -I CARTELA      dove sercar i file de '#includi'
+  -D NOME[=VAL]   come '#definisi NOME VAL'
+  -g              informasion par el debugger (mejo co -O0)
   -lNOME, *.o, *.a, *.so   pasai cusì come che i xè al linker
   -h, --help      sto testo
 )";
@@ -39,6 +40,8 @@ struct Options {
   int level = 2;
   std::string input, out;
   std::vector<std::string> link, args;
+  xe::PreprocessorOptions preprocessor;
+  bool debug = false;
 };
 
 [[noreturn]] void die(const std::string &msg) {
@@ -57,6 +60,17 @@ Options parseArgs(int argc, char **argv) {
       if (++i == argc)
         die("dopo '-o' ghe vol un nome");
       o.out = argv[i];
+    } else if (a.compare(0, 2, "-I") == 0 || a.compare(0, 2, "-D") == 0) {
+      std::string value = a.substr(2);
+      if (value.empty()) {
+        if (++i == argc)
+          die("dopo '" + a + "' ghe vol un nome");
+        value = argv[i];
+      }
+      auto &p = o.preprocessor;
+      (a[1] == 'I' ? p.includeDirs : p.defines).push_back(value);
+    } else if (a == "-g") {
+      o.debug = true;
     } else if (a == "-c") {
       o.output = Output::Object;
     } else if (a == "-S") {
@@ -92,16 +106,8 @@ Options parseArgs(int argc, char **argv) {
   return o;
 }
 
-std::string readFile(const std::string &path) {
-  std::ifstream in(path, std::ios::binary);
-  std::string text((std::istreambuf_iterator<char>(in)), {});
-  if (!in.is_open() || in.bad())
-    die("no riesso a lèxar '" + path + "'");
-  return text;
-}
-
-void report(const std::string &path, const std::string &source,
-            const xe::CompileError &e) {
+void report(const std::vector<xe::Source> &sources, const xe::CompileError &e) {
+  auto &[path, source] = sources[e.loc.file];
   size_t start = 0;
   for (int line = 1; line < e.loc.line; ++line)
     start = source.find('\n', start) + 1;
@@ -216,7 +222,7 @@ int runNow(std::unique_ptr<llvm::Module> m,
 
 int main(int argc, char **argv) {
   Options o = parseArgs(argc, argv);
-  std::string source = readFile(o.input);
+  std::vector<xe::Source> sources;
 
   llvm::InitializeNativeTarget();
   llvm::InitializeNativeTargetAsmPrinter();
@@ -227,10 +233,11 @@ int main(int argc, char **argv) {
   module->setDataLayout(machine->createDataLayout());
 
   try {
-    auto program = xe::parse(xe::lex(source));
-    xe::generate(*program, *module);
+    auto program =
+        xe::parse(xe::preprocess(o.input, o.preprocessor, sources));
+    xe::generate(*program, *module, sources, o.debug);
   } catch (const xe::CompileError &e) {
-    report(o.input, source, e);
+    report(sources, e);
     return 1;
   } catch (const std::exception &e) {
     die(e.what());

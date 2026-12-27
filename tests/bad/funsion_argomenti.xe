@@ -1,0 +1,2 @@
+// 2: la vol 1 argomenti, no 0
+vodo f(vodo (*g)(intiero)) { g(); }

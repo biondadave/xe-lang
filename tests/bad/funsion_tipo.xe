@@ -1,0 +1,3 @@
+// 3: sensa un cast
+intiero g(dopio x) { torna x; }
+intiero (*p)(intiero) xè g;

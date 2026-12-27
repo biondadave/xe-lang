@@ -1,0 +1,58 @@
+// Bit fields, designated initialisers and missing inner braces
+strutura Bits {
+    intiero a : 3; positivo b : 5; intiero : 2; positivo c : 23;
+    intiero : 0;
+    lògico d : 1; caràtere e; curto positivo f : 9; longo g : 40; positivo h : 32;
+};
+strutura P { intiero x, y; };
+strutura Forma {
+    caràtere *nome; strutura P p[3];
+    union { intiero i; dopio d; }; dopio fin;
+};
+union B { positivo tuto; strutura { positivo baso : 8, alto : 24; }; };
+
+strutura Bits gb xè {-2, 17, 1234567, vero, 'z', 300, -5, 4000000000u};
+strutura Bits gd xè {.c xè 9, .a xè 1, .g xè 1l << 38, .b xè 31, .b xè 6};
+strutura Forma gf xè {.p[1].y xè 5, 6, 7, .d xè 2.5, 9, .nome xè "forma"};
+intiero gm[][3] xè {1, 2, 3, 4, 5, 6, 7};
+intiero gs[] xè {[4] xè 1, 2, [1] xè 8, 9};
+strutura P gp[] xè {1, 2, {3}, 4, 5, [5].y xè 6};
+strutura P gc xè (strutura P){8, 9}; intiero *gn;
+caràtere gt[][5] xè {"uno", {"do"}, 't', 'r', 'e'};
+union B gu xè {.alto xè 2, .baso xè 1};
+
+vodo bits(strutura Bits *b) {
+    scrivi("%d %u %u %d %c %d %ld %u\n", b->a, b->b, b->c, b->d, b->e, b->f, (longo)b->g, b->h);
+}
+vodo forma(strutura Forma *f) {
+    scrivi("%s %d %d %d %d %d %d %g %g\n", f->nome ? f->nome : "-", f->p[0].x, f->p[0].y, f->p[1].x,
+           f->p[1].y, f->p[2].x, f->p[2].y, f->d, f->fin);
+}
+
+intiero prinsipal() {
+    bits(&gb); bits(&gd); forma(&gf);
+    scrivi("%ld %ld %ld %ld %ld\n", grandesa(strutura Bits), grandesa gm, grandesa gs, grandesa gp, grandesa gt);
+    par (intiero i xè 0; i < 9; i++) scrivi("%d ", gm[i / 3][i % 3]);
+    par (intiero i xè 0; i < 6; i++) scrivi("%d ", gs[i]);
+    par (intiero i xè 0; i < 6; i++) scrivi("%d,%d ", gp[i].x, gp[i].y);
+    scrivi("\n%s %s %c%c%c\n", gt[0], gt[1], gt[2][0], gt[2][1], gt[2][2]);
+
+    intiero n xè 6;
+    strutura Bits l xè {-2, n * 3, .e xè 'q', .h xè 1};
+    l.a++; l.b += 20; l.g xè -1; l.g -= n; l.c--; l.f xè 511 + 3;
+    bits(&l);
+    scrivi("%d %d %d\n", l.a xè 7, l.b++, ++l.b);
+    scrivi("%d %d\n", l.b - 50 < 0, l.h - 50 < 0);
+    strutura P u xè {n, n + 1};
+    strutura Forma f xè {"x", u, n, 4, u, 11, .fin xè u.y};
+    scrivi("%d ", f.i); f.d xè 0; forma(&f);
+    intiero m[][2] xè {{n}, n, 8, [3] xè {[1] xè 5}}, uno xè {n};
+    par (intiero i xè 0; i < 8; i++) scrivi("%d ", m[i / 2][i % 2]);
+    scrivi("%ld %d\n", grandesa m, uno);
+    scrivi("%x\n", gu.tuto); gu.alto++; gu.baso += 255; scrivi("%x\n", gu.tuto);
+    strutura P *cp xè &(strutura P){n, .y xè 3}; cp->x++;
+    par (intiero i xè 0; i < 2; i++) { intiero *v xè (intiero[]){i, 8, 9}; scrivi("%d ", v[0]++ + v[2]); }
+    scrivi("%d %d %d %ld\n", cp->x, cp->y, ((strutura P){4, 5}).y, grandesa((caràtere[]){"ciao"}));
+    strutura Bits copia xè l; copia.c xè 1; bits(&copia); bits(&l);
+    torna 0;
+}

@@ -1,0 +1,3 @@
+// 3: la macro 'M' la vol 2 argomenti, no 1
+#definisi M(a, b) a + b
+intiero x xè M(1);

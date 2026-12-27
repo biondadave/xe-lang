@@ -1,0 +1,49 @@
+// ciama, elenco, union, nested and anonymous types, scopes of type names
+ciama intiero Numaro, *Ponta, Terna[3];
+ciama strutura Nodo Nodo;
+strutura Nodo { Numaro v; Nodo *drio; };
+elenco Color { ROSO, VERDE xè 5, BLU, NERO xè -1, BIANCO = VERDE * 2 + (1 << 3), };
+elenco Color preferio xè BLU;
+Numaro tanti[BIANCO - 16] xè {ROSO, VERDE};
+
+union Valor { intiero i; positivo u; galegiante g; caràtere c[6]; dopio d; };
+union Valor primo xè {0x41424344};
+union Picola { caràtere c; caràtere t[5]; longo l; } picole[2] xè {{'x'}, {'y'}};
+strutura Ogeto {
+    caràtere tipo;
+    union { intiero i; dopio d; strutura { caràtere a, b; }; };
+    strutura { Numaro x, y; } ponto;
+    Terna t;
+};
+strutura Ogeto global xè {'o', {77}, {1, 2}, {3, 4}};
+strutura Ogeto *indirìso xè &global;
+
+union Valor fa_d(dopio d) { union Valor v; v.d xè d; torna v; }
+dopio tol_d(union Valor v) { v.d *= 2; torna v.d; }
+
+intiero prinsipal() {
+    Nodo b xè {2}, a xè {1, &b};
+    Ponta p xè &a.drio->v; *p += 40;
+    scrivi("%d %d %ld\n", a.v, b.v, grandesa(Terna));
+    scrivi("%d %d %d %d %d %d %ld\n", ROSO, VERDE, BLU, NERO, BIANCO, preferio, grandesa tanti);
+    sielgi (preferio) { caxo ROSO: scrivi("roso\n"); ronpi; caxo BLU: scrivi("blu\n"); }
+
+    scrivi("%c%c%c%c %d\n", primo.c[0], primo.c[1], primo.c[2], primo.c[3], primo.c[5]);
+    union Valor v; v.g xè 1.0f; scrivi("%x ", v.u); v.i xè -1; scrivi("%u ", v.u);
+    v xè fa_d(2.5); scrivi("%g %g %g\n", v.d, tol_d(v), v.d);
+    scrivi("%ld %ld %ld\n", grandesa(union Valor), grandesa(union Picola), grandesa(strutura Ogeto));
+    scrivi("%c %c %d\n", picole[0].t[0], picole[1].c, picole[1].t[1]);
+
+    strutura Ogeto o xè {'l', {5}, {6, 7}, {8, 9, 10}};
+    scrivi("%c %d %d %d %d\n", o.tipo, o.i, o.ponto.y, o.t[2], indirìso->i);
+    o.a xè 'h'; o.b xè 'i'; indirìso->d xè 0.5; global xè o;
+    scrivi("%c%c %d %d\n", global.a, indirìso->b, global.ponto.x, global.t[1]);
+
+    { ciama dopio Numaro; Numaro x xè 1.5; scrivi("%g ", x); }
+    { intiero Numaro xè 3, VERDE xè 4; scrivi("%d %d ", Numaro * 2, VERDE); }
+    par (intiero BLU xè 0; BLU < 1; BLU++) scrivi("%d ", BLU);
+    { elenco { QUA xè 9 }; strutura Local { Numaro z; } l xè {QUA}; scrivi("%d ", l.z); }
+    Numaro y xè (Numaro)2.9 + BLU; scrivi("%d\n", y);
+    scrivi("%ld %ld\n", grandesa(Nodo *), grandesa(Numaro[BLU]));
+    torna 0;
+}

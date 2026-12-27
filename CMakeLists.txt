@@ -15,7 +15,8 @@ if(NOT LLVM_VERSION_MAJOR EQUAL 21)
 endif()
 message(STATUS "LLVM ${LLVM_PACKAGE_VERSION} in ${LLVM_DIR}")
 
-add_executable(xec src/main.cpp src/Lexer.cpp src/Parser.cpp src/CodeGen.cpp)
+add_executable(xec src/main.cpp src/Lexer.cpp src/Preprocessor.cpp
+               src/Types.cpp src/Parser.cpp src/CodeGen.cpp src/Debug.cpp)
 target_include_directories(xec SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
 separate_arguments(LLVM_DEFS NATIVE_COMMAND ${LLVM_DEFINITIONS})
 target_compile_definitions(xec PRIVATE ${LLVM_DEFS})
@@ -32,7 +33,8 @@ endif()
 install(TARGETS xec)
 
 enable_testing()
-file(GLOB XE_TESTS CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/tests/*/*.xe
+file(GLOB XE_TESTS CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/tests/ok/*.xe
+     ${CMAKE_SOURCE_DIR}/tests/bad/*.xe
      ${CMAKE_SOURCE_DIR}/examples/*.xe)
 foreach(file ${XE_TESTS})
   file(RELATIVE_PATH name ${CMAKE_SOURCE_DIR} ${file})

@@ -1,0 +1,3 @@
+// 3: 'U' la xè na union
+union U { intiero i; };
+strutura U x;

@@ -1,0 +1,67 @@
+// The preprocessor
+#includi "../includi/forme.xe"
+#includi "../includi/forme.xe"
+#includi "../includi/misure.xe"
+#definisi TANTI 4
+#definisi DOPO (TANTI + 1)
+#definisi QUADRO(x) ((x) * (x))
+#definisi MASSIMO(a, b) ((a) > (b) ? (a) : (b))
+#definisi TESTO(x) #x
+#definisi TESTO2(x) TESTO(x)
+#definisi TACA(a, b) a##b
+#definisi TACA2(a, b) TACA(a, b)
+#definisi STANPA(formato, ...) scrivi(formato "\n", __ARGOMENTI__)
+#definisi SCANBIA(T, a, b) \
+    fa { T tmp xè a;       \
+         a xè b;           \
+         b xè tmp; } finché (falso)
+#definisi VODO
+#definisi f(x) x + f
+#definisi g f
+#definisi par_ogni(i, n) par (intiero i xè 0; i < (n); i++)
+
+#se TANTI > 3 && !definìo(MAI) && definìo TANTI
+#definisi RAMO 1
+#senò_se 1 / 0
+#definisi RAMO 2
+#senò
+#eròr mai
+#fin
+
+#se 0
+qua l'è tuto "sbalià @ $
+#se 1
+#eròr gnanca questo
+#senò
+#fin
+#includi "no ghe xè"
+#senò
+intiero scelto xè 7;
+#fin
+
+intiero prinsipal() {
+    intiero vetor[DOPO] xè {1, 2, 3}, x xè 3, y xè 9, x3 xè 5;
+#definisi x3 (x3 + 1)
+    STANPA("%d %d %d", QUADRO(1 + 2), MASSIMO(x, y), RAMO);
+    STANPA("%s|%s|%s", TESTO(a +  "b\n" 'c'), TESTO(TANTI), TESTO2(TANTI));
+    intiero TACA(no, me) xè 11, TACA2(v, TANTI) xè 12;
+    STANPA("%d %d", nome, v4);
+    SCANBIA(intiero, x, y);
+    STANPA("%d %d %ld", x, y, grandesa vetor / grandesa vetor[0]);
+    intiero f xè 100;
+    STANPA("%d %d %d", f(1), g(5), x3);
+    STANPA("%d", QUADRO(
+        2 +
+        3));
+    Ponto p xè {3, 4};
+    par_ogni(i, 3) scrivi("%d ", longo2(p) + i VODO);
+    STANPA("%d %d", scelto, __LINEA__);
+#desfa TANTI
+#se_definìo TANTI
+    scrivi("mai\n");
+#fin
+#se __XE__ == 1 && '\n' == 10 && -1 < 0 && (3 ? 2 : 0) == 2 && NO_GHE_XE == 0
+    scrivi("fin\n");
+#fin
+    torna 0;
+}

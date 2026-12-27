@@ -1,0 +1,3 @@
+// 3: manca ')' ne la macro 'M'
+#definisi M(a) a
+intiero x xè M(1;

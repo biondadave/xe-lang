@@ -1,0 +1,3 @@
+// 3: masa valori
+strutura P { intiero x, y; };
+strutura P p[1] xè {1, 2, 3};

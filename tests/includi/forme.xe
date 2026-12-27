@@ -1,0 +1,4 @@
+#una_volta
+#includi "misure.xe"
+ciama strutura { MISURA x, y; } Ponto;
+statico MISURA longo2(Ponto p) { torna p.x * p.x + p.y * p.y; }

@@ -5,7 +5,8 @@
 # the line of the error and part of its text. Everything else must print exactly
 # what is in FILE.out, whether compiled with -O0, compiled with -O2 or run by
 # the JIT, and must exit with status 0. If present, FILE.in is standard input
-# and FILE.args holds command line arguments.
+# and FILE.args holds command line arguments. FILE.c is compiled with cc and linked
+# in, and then there is no JIT run.
 set -u
 xec=$1 file=$2
 tmp=$(mktemp -d)
@@ -31,8 +32,14 @@ check() {
   [[ $status == 0 ]] || fail "$what: exit status $status: $(head -5 "$tmp/err")"
   diff "${file%.xe}.out" "$tmp/got" >&2 || fail "$what: wrong output"
 }
-for level in -O0 -O2; do
-  "$xec" $level "$file" -o "$tmp/prog" || fail "$level: does not compile"
+extra=()
+if [[ -f ${file%.xe}.c ]]; then
+  cc -O1 -c "${file%.xe}.c" -o "$tmp/extra.o" || fail "the C part does not compile"
+  extra=("$tmp/extra.o")
+fi
+for level in -O0 "-O0 -g" -O2 "-O2 -g"; do
+  "$xec" $level "$file" "${extra[@]}" -o "$tmp/prog" || fail "$level: does not compile"
   check "$level" "$tmp/prog" "${args[@]}"
 done
+[[ ${#extra[@]} == 0 ]] || exit 0
 check --run "$xec" --run "$file" "${args[@]}"

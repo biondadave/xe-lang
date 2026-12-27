@@ -1,5 +1,7 @@
 #pragma once
 #include <cstdint>
+#include <memory>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -10,6 +12,7 @@ namespace xe {
 struct Loc {
   int line = 1;
   int col = 1;
+  int file = 0; ///< index into the list of sources
 };
 
 /// Compilation stops at the first error; the driver turns this into a message.
@@ -22,10 +25,11 @@ struct CompileError : std::runtime_error {
 enum class Tok {
   End, Ident, IntLit, FloatLit, CharLit, StrLit,
   // types
-  KwVoid, KwBool, KwChar, KwInt, KwLong, KwDouble, KwStruct,
+  KwVoid, KwBool, KwChar, KwShort, KwInt, KwLong, KwUnsigned, KwFloat, KwDouble,
+  KwStruct, KwUnion, KwEnum, KwConst,
   // statements
   KwIf, KwElse, KwWhile, KwFor, KwDo, KwSwitch, KwCase, KwDefault,
-  KwBreak, KwContinue, KwReturn, KwExtern,
+  KwBreak, KwContinue, KwReturn, KwGoto, KwExtern, KwStatic, KwTypedef,
   // expressions
   KwTrue, KwFalse, KwNull, KwSizeof,
   // punctuation
@@ -37,17 +41,28 @@ enum class Tok {
   PlusPlus, MinusMinus,
   Plus, Minus, Star, Slash, Percent, Amp, Pipe, Caret, Tilde, Bang,
   Shl, Shr, AmpAmp, PipePipe, EqEq, NotEq, Lt, Gt, Le, Ge,
+  // only seen by the preprocessor
+  Hash, HashHash,
+  Bad, ///< text says what is wrong; an error unless the preprocessor drops it
 };
 
 struct Token {
   Tok kind = Tok::End;
   Loc loc;
   std::string text; ///< spelling, or the decoded contents of a string literal
+  std::string raw;  ///< exactly as written in the source
   int64_t intVal = 0;
   double floatVal = 0;
-  bool isLong = false; ///< integer literal that needs (or asks for) 64 bits
+  bool isLong = false;     ///< integer literal that needs (or asks for) 64 bits
+  bool isUnsigned = false; ///< integer literal
+  bool isSingle = false;   ///< floating literal with an "f" suffix
+  bool startsLine = false;  ///< first on its line
+  bool spaceBefore = false;
+  /// Macros that must not be expanded in this token again.
+  std::shared_ptr<const std::set<std::string>> hidden;
 };
 
-std::vector<Token> lex(const std::string &source);
+/// Never throws: mistakes become Bad tokens.
+std::vector<Token> lex(const std::string &source, int file);
 
 } // namespace xe

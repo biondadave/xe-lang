@@ -1,0 +1,3 @@
+// 3: no se pol canbiarla
+strutura S { fiso intiero x; };
+vodo f(strutura S a, strutura S b) { a xè b; }

@@ -1,0 +1,2 @@
+// 2: canpo dopio: 'i'
+strutura S { intiero i; union { intiero i; dopio d; }; };

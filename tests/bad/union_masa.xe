@@ -1,0 +1,2 @@
+// 2: masa valori
+union U { intiero i; dopio d; } u xè {1, 2.0};

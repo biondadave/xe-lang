@@ -1,0 +1,3 @@
+// 3: un canpo de bit no'l ga grandesa
+strutura S { intiero x : 3; } s;
+longo p() { torna grandesa s.x; }

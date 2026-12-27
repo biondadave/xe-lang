@@ -1,0 +1,41 @@
+// Tipi novi tuti insieme: ciama, elenco, union, galegiante, positivo e
+// pontadori a funsion
+foresto vodo qsort(vodo *roba, longo quanti, longo grandesa_de_uno,
+                   intiero (*confronta)(vodo *, vodo *));
+
+ciama elenco { SERCIO, RETANGOLO, TRIANGOLO, QUANTE_FORME } Tipo;
+
+ciama strutura {
+    Tipo tipo;
+    union {
+        galegiante ragio;
+        strutura { galegiante base, altesa; };
+    };
+} Forma;
+
+ciama galegiante (*Area)(Forma *);
+
+galegiante area_sercio(Forma *f) { torna 3.14159f * f->ragio * f->ragio; }
+galegiante area_retangolo(Forma *f) { torna f->base * f->altesa; }
+galegiante area_triangolo(Forma *f) { torna f->base * f->altesa / 2; }
+
+Area aree[QUANTE_FORME] xè {area_sercio, area_retangolo, area_triangolo};
+caràtere *nomi[QUANTE_FORME] xè {"sercio", "retangolo", "triangolo"};
+
+galegiante area(Forma *f) { torna aree[f->tipo](f); }
+
+intiero par_area(vodo *a, vodo *b) {
+    galegiante x xè area((Forma *)a), y xè area((Forma *)b);
+    torna (x > y) - (x < y);
+}
+
+intiero prinsipal() {
+    Forma forme[4] xè {{SERCIO, {2}}, {RETANGOLO}, {TRIANGOLO}, {SERCIO, {0.5}}};
+    forme[1].base xè 3;   forme[1].altesa xè 1.5;
+    forme[2].base xè 10;  forme[2].altesa xè 4;
+
+    qsort(forme, 4, grandesa(Forma), par_area);
+    par (intiero positivo i xè 0; i < 4; i++)
+        scrivi("%-10s %6.2f\n", nomi[forme[i].tipo], area(&forme[i]));
+    torna 0;
+}

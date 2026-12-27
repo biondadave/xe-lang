@@ -14,7 +14,12 @@ const std::unordered_map<std::string, Tok> keywords = {
     {"vodo", Tok::KwVoid},        {"lògico", Tok::KwBool},
     {"logico", Tok::KwBool},      {"caràtere", Tok::KwChar},
     {"caratere", Tok::KwChar},    {"intiero", Tok::KwInt},
-    {"longo", Tok::KwLong},       {"dopio", Tok::KwDouble},
+    {"longo", Tok::KwLong},       {"curto", Tok::KwShort},
+    {"fiso", Tok::KwConst},       {"statico", Tok::KwStatic},
+    {"salta", Tok::KwGoto},             {"dopio", Tok::KwDouble},
+    {"positivo", Tok::KwUnsigned}, {"galegiante", Tok::KwFloat},
+    {"union", Tok::KwUnion},      {"elenco", Tok::KwEnum},
+    {"ciama", Tok::KwTypedef},
     {"strutura", Tok::KwStruct},  {"se", Tok::KwIf},
     {"senò", Tok::KwElse},        {"seno", Tok::KwElse},
     {"finché", Tok::KwWhile},     {"finchè", Tok::KwWhile},
@@ -30,6 +35,7 @@ const std::unordered_map<std::string, Tok> keywords = {
 // Longest first within a shared prefix.
 const std::pair<const char *, Tok> punctuation[] = {
     {"...", Tok::Ellipsis}, {"<<=", Tok::ShlEq},   {">>=", Tok::ShrEq},
+    {"##", Tok::HashHash},  {"#", Tok::Hash},
     {"->", Tok::Arrow},     {"++", Tok::PlusPlus}, {"--", Tok::MinusMinus},
     {"+=", Tok::PlusEq},    {"-=", Tok::MinusEq},  {"*=", Tok::StarEq},
     {"/=", Tok::SlashEq},   {"%=", Tok::PercentEq}, {"&=", Tok::AmpEq},
@@ -60,16 +66,40 @@ bool isWord(char c) { return isWordStart(c) || isDigit(c); }
 
 class Lexer {
 public:
-  explicit Lexer(const std::string &src) : src(src) {
+  Lexer(const std::string &src, int file) : src(src) {
+    loc.file = file;
     if (src.compare(0, 3, "\xEF\xBB\xBF") == 0)
       pos = 3; // UTF-8 byte order mark
   }
 
   std::vector<Token> run() {
     std::vector<Token> out;
-    do
-      out.push_back(next());
-    while (out.back().kind != Tok::End);
+    do {
+      int line = loc.line;
+      size_t before = pos;
+      Token t;
+      size_t start = pos;
+      try {
+        skipBlanks();
+        start = pos;
+        t = next();
+      } catch (const CompileError &e) {
+        if (pos == start && !atEnd())
+          advance();
+        else
+          while (!atEnd() && peek() != '\n')
+            advance();
+        t = {};
+        t.kind = Tok::Bad;
+        t.loc = e.loc;
+        t.text = e.what();
+      }
+      t.raw = src.substr(start, pos - start);
+      t.startsLine = out.empty() || (t.loc.line != line && !continued);
+      t.spaceBefore = start != before;
+      continued = false;
+      out.push_back(std::move(t));
+    } while (out.back().kind != Tok::End);
     return out;
   }
 
@@ -77,6 +107,7 @@ private:
   const std::string &src;
   size_t pos = 0;
   Loc loc;
+  bool continued = false; ///< the last blanks held a backslash-newline
 
   char peek(size_t n = 0) const {
     return pos + n < src.size() ? src[pos + n] : '\0';
@@ -98,7 +129,13 @@ private:
     while (!atEnd()) {
       char c = peek();
       if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
-        advance();
+        if (advance() == '\n')
+          continued = false;
+      } else if (c == '\\' &&
+                 (peek(1) == '\n' || (peek(1) == '\r' && peek(2) == '\n'))) {
+        while (advance() != '\n')
+          ;
+        continued = true;
       } else if (c == '/' && peek(1) == '/') {
         while (!atEnd() && peek() != '\n')
           advance();
@@ -119,7 +156,6 @@ private:
   }
 
   Token next() {
-    skipBlanks();
     Token t;
     t.loc = loc;
     if (atEnd())
@@ -180,9 +216,18 @@ private:
         }
       }
     }
-    if (!isFloat && (peek() == 'L' || peek() == 'l')) {
-      advance();
-      t.isLong = true;
+    auto suffix = [&](char lower, char upper, bool &flag) {
+      if (!flag && (peek() == lower || peek() == upper)) {
+        advance();
+        flag = true;
+      }
+    };
+    if (isFloat) {
+      suffix('f', 'F', t.isSingle);
+    } else { // u, l, ul and lu
+      suffix('u', 'U', t.isUnsigned);
+      suffix('l', 'L', t.isLong);
+      suffix('u', 'U', t.isUnsigned);
     }
     if (t.text.empty() || isWord(peek()))
       throw CompileError(t.loc, "nùmaro scrito mal");
@@ -193,11 +238,18 @@ private:
     }
     errno = 0;
     t.kind = Tok::IntLit;
-    t.intVal = std::strtoll(t.text.c_str(), nullptr, base);
-    if (errno == ERANGE)
+    uint64_t v = std::strtoull(t.text.c_str(), nullptr, base);
+    // As in C, a hexadecimal number may turn out unsigned by itself; a decimal
+    // one becomes longo instead.
+    if (errno == ERANGE ||
+        (v > INT64_MAX && !t.isUnsigned && base == 10))
       throw CompileError(t.loc, "nùmaro masa grando");
-    if (t.intVal > INT32_MAX)
+    if (v > INT64_MAX || (base == 16 && !t.isLong && v > INT32_MAX &&
+                          v <= UINT32_MAX))
+      t.isUnsigned = true;
+    if (v > (t.isUnsigned ? UINT32_MAX : INT32_MAX))
       t.isLong = true;
+    t.intVal = static_cast<int64_t>(v);
     return t;
   }
 
@@ -255,6 +307,8 @@ private:
 
 } // namespace
 
-std::vector<Token> lex(const std::string &source) { return Lexer(source).run(); }
+std::vector<Token> lex(const std::string &source, int file) {
+  return Lexer(source, file).run();
+}
 
 } // namespace xe

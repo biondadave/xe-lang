@@ -1,0 +1,2 @@
+// 2: qua i bit i pol èser da 1 a 32
+strutura S { intiero x : 33; };

@@ -1,0 +1,53 @@
+// Function pointers and declarators
+foresto vodo qsort(vodo *v, longo n, longo g, intiero (*f)(vodo *, vodo *));
+ciama intiero Do(intiero, intiero);
+ciama Do *Operasion;
+strutura Par { intiero a, b; };
+
+intiero soma(intiero a, intiero b) { torna a + b; }
+intiero cava(intiero a, intiero b) { torna a - b; }
+Do volte;
+intiero volte(intiero a, intiero b) { torna a * b; }
+intiero aplica(Do f, intiero x, intiero y) { torna f(x, y); }
+intiero (*sielta(caràtere c))(intiero, intiero) {
+    torna c == '+' ? soma : c == '-' ? &cava : volte;
+}
+strutura Par scanbia(strutura Par p) { strutura Par q xè {p.b, p.a}; torna q; }
+vodo segna(intiero *v) { *v += 1; }
+intiero cresendo(vodo *a, vodo *b) { torna *(intiero *)a - *(intiero *)b; }
+caràtere positivo streto(caràtere positivo c, lògico b) { torna b ? c + 1 : c; }
+
+intiero (*tabela[3])(intiero, intiero) xè {soma, cava};
+strutura Roba { intiero (*f)(intiero, intiero); Operasion g[2]; } roba xè {volte, {cava, soma}};
+
+intiero prinsipal() {
+    intiero (*f)(intiero, intiero) xè soma;
+    Operasion g xè cava;
+    scrivi("%d %d %d %d\n", f(5, 3), (*f)(5, 3), g(5, 3), (**g)(1, 2));
+    scrivi("%d %d\n", tabela[1](9, 4), tabela[2] == gnente);
+    scrivi("%d %d %d\n", aplica(volte, 6, 7), aplica(sielta('-'), 6, 7), sielta('+')(6, 7));
+    scrivi("%d %d %d\n", roba.f(3, 4), roba.g[0](3, 4), (&roba)->g[1](3, 4));
+    scrivi("%d %d %d\n", f == soma, f != g, f ? 1 : 0);
+
+    strutura Par (*s)(strutura Par) xè scanbia;
+    strutura Par p xè {1, 2};
+    p xè s(s(s(p)));
+    scrivi("%d %d %d\n", p.a, p.b, s(p).a);
+
+    vodo (*w)(intiero *) xè segna; intiero n xè 1; w(&n); w(&n);
+    caràtere positivo (*k)(caràtere positivo, lògico) xè streto;
+    intiero (*stanpa)(fiso caràtere *, ...) xè scrivi;
+    stanpa("%d %d %g\n", n, k(255, vero), 1.5f);
+
+    intiero v[6] xè {5, 2, 9, 1, 7, 3};
+    qsort(v, 6, grandesa(intiero), cresendo);
+    par (intiero i xè 0; i < 6; i++) scrivi("%d ", v[i]);
+
+    intiero m[2][3] xè {{1, 2, 3}, {4, 5, 6}};
+    intiero (*riga)[3] xè m + 1;
+    intiero *(*vp)[2]; intiero *du[2] xè {&m[0][1], &m[1][1]}; vp xè &du;
+    scrivi("\n%d %d %ld %ld\n", (*riga)[2], *(*vp)[1], grandesa(*riga), grandesa(intiero (*)[3]));
+    vodo *vf xè soma; scrivi("%d\n", ((Do *)vf)(20, 22));
+    { intiero (*soma)(intiero, intiero) xè cava; scrivi("%d\n", soma(9, 1)); }
+    torna 0;
+}

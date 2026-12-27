@@ -1,0 +1,3 @@
+// 3: no'l pol tacar
+#definisi T(a, b) a##b
+intiero x xè T(+, *);

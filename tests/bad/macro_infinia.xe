@@ -1,0 +1,5 @@
+// 5: le macro le vien masa grande
+#definisi A(x) x x x x x x x x x x x x x x x x
+#definisi B(x) A(A(x))
+#definisi C(x) B(B(x))
+C(C(1))
